@@ -4,7 +4,6 @@ from skimage import color
 from matplotlib.backends.backend_agg import FigureCanvasAgg as FigureCanvas
 import numpy
 from PIL import Image
-import tensorflow as tf
 
 import matplotlib
 import matplotlib.pyplot as plt
@@ -28,19 +27,6 @@ def create_chunks(wav_data):
         audio_chunks.append(chunk)
 
     return audio_chunks, sample_rate
-
-    # # Open the WAV file using soundfile library
-    # audio, sample_rate = sf.read(wav_data)
-    
-    # # Calculate the duration of each 10-second part
-    # duration = 10  # Duration in seconds
-    # part_size = int(duration * sample_rate)
-    
-    # # Split the audio into 10-second parts
-    # num_parts = len(audio) // part_size
-    # audio_parts = np.array_split(audio[:num_parts * part_size], num_parts)
-
-    # return audio_parts
 
 def get_mfcc(y, sr):
     mfcc = np.array(librosa.feature.mfcc(y=y, sr=sr))
@@ -107,16 +93,3 @@ def get_feature(y, sr):
 
     feature = np.concatenate( (chroma_feature, melspectrogram_feature, mfcc_feature, tntz_feature) )
     return feature
-
-def load_model():
-    return tf.keras.models.load_model('model1.hdf5')
-
-
-def predict(audio_data, model):
-    predictions = []
-    for part in audio_data:
-        # Predict using your model
-        prediction = int(np.rint(model.predict(np.asmatrix(part))))
-        predictions.append(prediction)
-
-    return sum(predictions) / len(audio_data) * 100 
