@@ -1,7 +1,7 @@
 from flask import Flask, request, Response
 import io
 import numpy as np
-from utils import create_chunks, get_feature, load_model, predict
+import discriminator
 
 app = Flask(__name__)
 
@@ -20,15 +20,15 @@ def classify_wav():
     wav_data.seek(0)
     
     # Load your prediction model
-    model = load_model()
+    model = discriminator.load_model()
     
-    audio_chunks, sample_rate = create_chunks(wav_data)
+    audio_chunks, sample_rate = discriminator.create_chunks(wav_data)
     features = []
 
     for audio_chunk in audio_chunks:
-        features.append(get_feature(audio_chunk, sample_rate))
+        features.append(discriminator.get_feature(audio_chunk, sample_rate))
 
-    prediction = predict(features, model)
+    prediction = discriminator.predict(features, model)
     
     # Return the final prediction as a response
     response_data = {
