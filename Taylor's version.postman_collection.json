@@ -1,0 +1,73 @@
+{
+	"variables": [],
+	"info": {
+		"name": "Taylor's version",
+		"_postman_id": "902ff906-e134-8cb1-122d-a9be9215127f",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "classify",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"tests[\"response code is 200\"] = responseCode.code === 200;",
+							"tests[\"Body contains authenticated\"] = responseBody.has(\"authenticated\");"
+						]
+					}
+				}
+			],
+			"request": {
+				"url": "http://{{path}}/classify",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Basic cG9zdG1hbjpwYXNzd29yZA==",
+						"description": "",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "wav",
+							"value": "",
+							"description": "",
+							"type": "file"
+						}
+					]
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "generate",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"postman.setEnvironmentVariable(\"path\", \"http://127.0.0.1:5000\");"
+						]
+					}
+				}
+			],
+			"request": {
+				"url": "http://{{path}}/generate",
+				"method": "GET",
+				"header": [],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		}
+	]
+}
