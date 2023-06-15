@@ -19,10 +19,19 @@
 							"tests[\"Body contains authenticated\"] = responseBody.has(\"authenticated\");"
 						]
 					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"postman.setEnvironmentVariable(\"path\", \"http://127.0.0.1:5000\");"
+						]
+					}
 				}
 			],
 			"request": {
-				"url": "http://{{path}}/classify",
+				"url": "{{path}}/classify",
 				"method": "POST",
 				"header": [
 					{
@@ -37,9 +46,9 @@
 					"formdata": [
 						{
 							"key": "wav",
-							"value": "",
 							"description": "",
-							"type": "file"
+							"type": "file",
+							"src": "gan-final-2_bx1cyZ2d.wav"
 						}
 					]
 				},
@@ -61,7 +70,7 @@
 				}
 			],
 			"request": {
-				"url": "http://{{path}}/generate",
+				"url": "{{path}}/generate/1",
 				"method": "GET",
 				"header": [],
 				"body": {},

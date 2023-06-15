@@ -1,9 +1,9 @@
-from flask import Flask, request, Response
+from flask import Flask, request, send_file, Response
 import io
 import numpy as np
 from discriminator.model import load_model, predict
 from discriminator.utils import create_chunks, get_feature
-
+from generator.extract import get_random_wav_file
 
 app = Flask(__name__)
 
@@ -42,22 +42,14 @@ def classify_wav():
     
     
 
-# @app.route('/generate', methods=['GET'])
-# def generate_wav():
-#     raise NotImplemented
-    
-    # # For example, you can save the processed audio data to a new in-memory file-like object
-    # translated_wav_data = io.BytesIO()
-    # translated_wav_data.write(wav_data.getvalue())  # Just an example, modify this according to your processing
-    
-    # # Set the appropriate headers for the response
-    # headers = {
-    #     'Content-Disposition': 'attachment; filename=translated.wav',
-    #     'Content-Type': 'audio/wav'
-    # }
-    
-    # # Return the processed audio data as a response with appropriate headers
-    # return Response(translated_wav_data.getvalue(), headers=headers, status=200)
+@app.route('/generate/<int:param>', methods=['GET'])
+def generate_wav(param):
+    wav_directory = ".\\gan-results\\"
+    random_file = get_random_wav_file(wav_directory, param)
+    if random_file:
+        return send_file(random_file, mimetype="audio/wav")
+    else:
+        return Response("No WAV files in index found in the directory.", status=404)
 
 if __name__ == '__main__':
     app.run(debug=True)
