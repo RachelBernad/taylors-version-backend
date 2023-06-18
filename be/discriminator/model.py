@@ -2,7 +2,7 @@ import tensorflow as tf
 import numpy as np
 
 def load_model():
-    return tf.keras.models.load_model('model1.hdf5')
+    return tf.keras.models.load_model('model.hdf5')
 
 
 def predict(audio_data, model):

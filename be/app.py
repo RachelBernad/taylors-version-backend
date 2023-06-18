@@ -1,4 +1,5 @@
 from flask import Flask, request, send_file, Response
+from flask_cors import CORS
 import io
 import numpy as np
 from discriminator.model import load_model, predict
@@ -6,6 +7,7 @@ from discriminator.utils import create_chunks, get_feature
 from generator.extract import get_random_wav_file
 
 app = Flask(__name__)
+CORS(app)
 
 @app.route('/classify', methods=['POST'])
 def classify_wav():
