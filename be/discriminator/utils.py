@@ -16,7 +16,7 @@ def create_chunks(wav_data):
 
     chunk_duration = 10
     chunk_samples = int(chunk_duration * sample_rate)
-    num_chunks = len(audio_data) // chunk_samples
+    num_chunks = len(audio_data) // chunk_samples + 1
     audio_chunks = []
 
     # Iterate over the chunks and slice the audio data
